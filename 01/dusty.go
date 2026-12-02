@@ -18,16 +18,19 @@ import (
 func main() {
 	file := flag.String("file", "puzzle.txt", "File name")
 	order := flag.String("order", "top", "Order values by")
+	top := *order == "top"
 	flag.Parse()
 
-	top := *order == "top"
+	answer := solve(*file, top)
+	fmt.Printf("ANSWER: %v\n", answer)
+}
 
-	input := parseInput(*file)
+func solve(data string, top bool) int {
+	input := parseInput(data)
 	idMap := getItemsCount(input)
 	a, b, c := getValues(idMap, top)
-	answer := multiplyInputs(a, b, c)
 
-	fmt.Printf("ANSWER: %v\n", answer)
+	return multiplyInputs(a, b, c)
 }
 
 func parseInput(file string) []string {
@@ -40,22 +43,26 @@ func parseInput(file string) []string {
 	return data
 }
 
-func getItemsCount(items []string) map[string]int {
-	itemCount := make(map[string]int)
+func getItemsCount(items []string) map[int]int {
+	counts := make(map[int]int)
 	for _, item := range items {
-		_, ok := itemCount[item]
-		if ok {
-			itemCount[item]++
-		} else {
-			itemCount[item] = 1
+		item = strings.TrimSpace(item)
+		if item == "" {
+			continue
 		}
+		id, err := strconv.Atoi(item)
+		if err != nil {
+			log.Fatalf("Bad ID %v: %v\n", item, err)
+		}
+
+		counts[id]++
 	}
 
-	return itemCount
+	return counts
 }
 
-func getValues(idMap map[string]int, top bool) (int, int, int) {
-	keys := make([]string, 0, len(idMap))
+func getValues(idMap map[int]int, top bool) (int, int, int) {
+	keys := make([]int, 0, len(idMap))
 
 	for key := range idMap {
 		keys = append(keys, key)
@@ -71,19 +78,7 @@ func getValues(idMap map[string]int, top bool) (int, int, int) {
 		})
 	}
 
-	a, err := strconv.Atoi(keys[0])
-	if err != nil {
-		log.Fatalf("An error occurred while converting to integer: %v", err)
-	}
-	b, err := strconv.Atoi(keys[1])
-	if err != nil {
-		log.Fatalf("An error occurred while converting to integer: %v", err)
-	}
-	c, err := strconv.Atoi(keys[2])
-	if err != nil {
-		log.Fatalf("An error occurred while converting to integer: %v", err)
-	}
-
+	a, b, c := keys[0], keys[1], keys[2]
 	return a, b, c
 }
 
