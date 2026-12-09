@@ -9,9 +9,12 @@ func main() {
 	program := flag.String("program", "obbvb", "Program for robot")
 	flag.Parse()
 
-	total := solve(*program)
-	fmt.Printf("PROGRAM INPUT: %v\n", *program)
-	fmt.Printf("TOTAL: %d\n", total)
+	maxProgram := getMaxProgram(*program)
+	fmt.Printf("MAX PROGRAM: %v\n", maxProgram)
+
+	// total := solve(*program)
+	// fmt.Printf("PROGRAM INPUT: %v\n", *program)
+	// fmt.Printf("TOTAL: %d\n", total)
 }
 
 func solve(program string) int {
@@ -41,4 +44,18 @@ func solve(program string) int {
 	}
 
 	return total
+}
+
+func getMaxProgram(program string) string {
+	// roygbv
+	var maxProgram string = ""
+	mapKeys := make(map[string]int)
+
+	for _, key := range program {
+		mapKeys[string(key)]++
+	}
+
+	fmt.Println(mapKeys)
+
+	return maxProgram
 }
