@@ -1,7 +1,10 @@
 package main
 
 import (
+	"flag"
 	"fmt"
+	"log"
+	"os"
 	"strings"
 )
 
@@ -10,14 +13,13 @@ type Point struct {
 }
 
 func main() {
-	input := `
-#...#
-.....
-.....
-.....
-#...#`
+	file := flag.String("file", "test_01.txt", "File Name")
+	flag.Parse()
 
+	input := parseInput(*file)
 	clean := cleanseInput(input)
+
+	fmt.Println(clean)
 	trees := getTreeCoordinates(clean)
 	var squareCount int = 0
 
@@ -30,6 +32,16 @@ func main() {
 	}
 
 	fmt.Printf("Square Count: %v\n", squareCount)
+}
+
+func parseInput(file string) string {
+	file = fmt.Sprintf("tests/%v", file)
+	raw, err := os.ReadFile(file)
+	if err != nil {
+		log.Fatalf("Failed tp open file at %s", file)
+	}
+
+	return string(raw)
 }
 
 func getTreeCoordinates(tmap []string) []Point {

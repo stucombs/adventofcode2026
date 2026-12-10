@@ -30,10 +30,10 @@ func solve(program string) int {
 			if start == len(colorKey) {
 				start = 0
 			}
-			if (string(key) != string(colorKey[start])) {
+			if string(key) != string(colorKey[start]) {
 				moves++
 				start++
-			} else if (string(key) == string(colorKey[start]) && moves < 1) {
+			} else if string(key) == string(colorKey[start]) && moves < 1 {
 				// always move to the next instance of a letter if we start on a matching letter
 				moves++
 				start++
@@ -60,7 +60,7 @@ func getMaxProgram(program string) string {
 }
 
 func sorter(program []string) []string {
-	colorKey := map[string]int {
+	colorKey := map[string]int{
 		"r": 1,
 		"v": 2,
 		"b": 3,
