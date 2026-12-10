@@ -3,6 +3,8 @@ package main
 import (
 	"flag"
 	"fmt"
+	"sort"
+	"strings"
 )
 
 func main() {
@@ -10,11 +12,10 @@ func main() {
 	flag.Parse()
 
 	maxProgram := getMaxProgram(*program)
-	fmt.Printf("MAX PROGRAM: %v\n", maxProgram)
 
-	// total := solve(*program)
-	// fmt.Printf("PROGRAM INPUT: %v\n", *program)
-	// fmt.Printf("TOTAL: %d\n", total)
+	total := solve(maxProgram)
+	fmt.Printf("PROGRAM INPUT: %v\n", maxProgram)
+	fmt.Printf("TOTAL: %d\n", total)
 }
 
 func solve(program string) int {
@@ -47,15 +48,30 @@ func solve(program string) int {
 }
 
 func getMaxProgram(program string) string {
-	// roygbv
-	var maxProgram string = ""
-	mapKeys := make(map[string]int)
-
+	maxProgram := make([]string, 0, len(program))
 	for _, key := range program {
-		mapKeys[string(key)]++
+		maxProgram = append(maxProgram, string(key))
 	}
 
-	fmt.Println(mapKeys)
+	// implement custom sorting on slice
+	maxProgram = sorter(maxProgram)
 
-	return maxProgram
+	return strings.Join(maxProgram, "")
+}
+
+func sorter(program []string) []string {
+	colorKey := map[string]int {
+		"r": 1,
+		"v": 2,
+		"b": 3,
+		"g": 4,
+		"y": 5,
+		"o": 6,
+	}
+
+	sort.Slice(program, func(i, j int) bool {
+		return colorKey[program[i]] < colorKey[program[j]]
+	})
+
+	return program
 }
